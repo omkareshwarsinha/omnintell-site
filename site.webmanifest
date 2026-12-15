@@ -1,0 +1,26 @@
+{
+  "name": "OmniIntell Technologies & Labs",
+  "short_name": "OmniIntell",
+  "description": "Technology that gives people more control, not just more dependence. AI, cybersecurity, automation and software by OmniIntell Technologies & Labs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080B11",
+  "theme_color": "#080B11",
+  "lang": "en-IN",
+  "categories": ["technology", "business", "developer"],
+  "icons": [
+    {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

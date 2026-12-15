@@ -1,0 +1,8 @@
+# OmniIntell Technologies & Labs
+User-agent: *
+Allow: /
+
+# Crawl-delay is ignored by Google; keep it for polite crawlers.
+Crawl-delay: 1
+
+Sitemap: https://omnintell.freedev.app/sitemap.xml

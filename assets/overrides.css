@@ -1,0 +1,158 @@
+/**
+ * OmniIntell frontend polish layer.
+ *
+ * Deliberately conservative: it calms the loudest "AI-generated" visual
+ * habits (neon glow everywhere, gradient text, handwriting font, giant
+ * watermark, decorative blobs) and improves readability, focus states and
+ * motion accessibility without touching the app's structure.
+ */
+
+/* 1. Typography ---------------------------------------------------------- */
+#root > div {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+body {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  line-height: 1.65;
+}
+
+.font-mono,
+[class*="font-mono"] {
+  letter-spacing: 0.01em;
+}
+
+/* The handwritten accent becomes a quiet uppercase label. */
+.font-script {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  transform: none !important;
+  color: #9fb0c0 !important;
+  opacity: 0.9;
+  text-shadow: none !important;
+}
+
+/* Solid, readable headline instead of gradient-clipped text. */
+.hero-heading {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #f2f5f8 !important;
+}
+
+/* 2. Remove the loudest decorative noise -------------------------------- */
+/* Giant background watermark */
+[class*="text-[14vw]"] {
+  display: none !important;
+}
+
+/* Custom cursor overlay */
+aside[aria-hidden="true"][class*="z-[9999]"] {
+  display: none !important;
+}
+
+/* Neon glow shadows */
+[class*="shadow-[0_0_"] {
+  box-shadow: none !important;
+}
+
+/* Soft background blobs: keep depth, lose the neon haze */
+[class*="blur-3xl"] {
+  opacity: 0.35 !important;
+}
+
+/* Constant spinning rings and pulsing dots are visual noise */
+.animate-spin-slow {
+  animation-duration: 40s !important;
+}
+
+/* 3. Readability & interaction ------------------------------------------- */
+::selection {
+  background: rgba(0, 240, 255, 0.25);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #00f0ff !important;
+  outline-offset: 3px !important;
+  border-radius: 4px;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8b95a1 !important;
+  opacity: 1;
+}
+
+/* Nicer scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #080b11;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3442;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4757;
+}
+
+/* Skip link (first focusable element on the page) */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 100000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #00f0ff;
+  color: #041016;
+  font: 600 13px/1 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* 4. Motion accessibility ------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [class*="animate-"] {
+    animation: none !important;
+  }
+}
+
+/* 5. Print --------------------------------------------------------------- */
+@media print {
+  video,
+  canvas,
+  aside,
+  [class*="fixed"] {
+    display: none !important;
+  }
+}
